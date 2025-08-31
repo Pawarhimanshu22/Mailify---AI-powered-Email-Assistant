@@ -1,0 +1,586 @@
+/* Enhanced App.css - Modern Email Reply Generator Styling */
+.App {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Enhanced background decoration with multiple layers */
+.App::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 60% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 40%);
+  animation: float 25s ease-in-out infinite;
+  z-index: -1;
+}
+
+.App::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.02) 50%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(255, 255, 255, 0.02) 50%, transparent 52%);
+  background-size: 60px 60px;
+  animation: backgroundShift 30s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translateY(-30px) rotate(5deg) scale(1.02);
+  }
+  66% {
+    transform: translateY(-15px) rotate(-3deg) scale(0.98);
+  }
+}
+
+@keyframes backgroundShift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(60px, 60px);
+  }
+}
+
+/* Enhanced main container with glass morphism */
+.MuiContainer-root {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(25px) !important;
+  border-radius: 28px !important;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  margin-top: 2rem !important;
+  margin-bottom: 2rem !important;
+  padding: 4rem 3rem !important;
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.MuiContainer-root:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 35px 70px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.MuiContainer-root::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #667eea);
+  background-size: 300% 100%;
+  border-radius: 28px 28px 0 0;
+  animation: gradientShift 4s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Enhanced typography with better hierarchy */
+.MuiTypography-h3 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  text-align: center !important;
+  font-weight: 800 !important;
+  margin-bottom: 2.5rem !important;
+  position: relative;
+  font-size: 3.2rem !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.1 !important;
+}
+
+.MuiTypography-h3::after {
+  content: "✨";
+  position: absolute;
+  right: -40px;
+  top: -5px;
+  font-size: 0.7em;
+  animation: sparkle 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.3));
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.8;
+  }
+  25% {
+    transform: scale(1.3) rotate(90deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.9) rotate(180deg);
+    opacity: 0.6;
+  }
+  75% {
+    transform: scale(1.2) rotate(270deg);
+    opacity: 1;
+  }
+}
+
+.MuiTypography-h6 {
+  color: #34495e !important;
+  font-weight: 500 !important;
+  margin-bottom: 1.5rem !important;
+  text-align: center !important;
+  font-size: 1.2rem !important;
+  opacity: 0.8;
+}
+
+/* Enhanced card styling with premium look */
+.MuiCard-root {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(20px) !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.MuiCard-root::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.3), transparent);
+  animation: cardGlow 3s ease-in-out infinite;
+}
+
+@keyframes cardGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translateX(-100%);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+
+.MuiCard-root:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.15),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+/* Enhanced form controls */
+.MuiTextField-root {
+  margin-bottom: 2rem !important;
+}
+
+.MuiOutlinedInput-root {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(15px) !important;
+  border-radius: 18px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: 2px solid transparent !important;
+  position: relative;
+}
+
+.MuiOutlinedInput-root::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.3), transparent);
+  border-radius: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.MuiOutlinedInput-root:hover {
+  background: rgba(255, 255, 255, 1) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.15);
+}
+
+.MuiOutlinedInput-root.Mui-focused {
+  background: rgba(255, 255, 255, 1) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(102, 126, 234, 0.25);
+}
+
+.MuiOutlinedInput-root.Mui-focused::before {
+  opacity: 1;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: rgba(102, 126, 234, 0.2) !important;
+  border-width: 2px !important;
+  border-radius: 18px !important;
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(102, 126, 234, 0.4) !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #667eea !important;
+  border-width: 3px !important;
+}
+
+/* Enhanced select dropdown */
+.MuiFormControl-root {
+  margin-bottom: 2rem !important;
+}
+
+.MuiSelect-select {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(15px) !important;
+  border-radius: 18px !important;
+  padding: 16px 20px !important;
+}
+
+.MuiMenuItem-root {
+  border-radius: 8px !important;
+  margin: 4px 8px !important;
+  padding: 12px 16px !important;
+  transition: all 0.2s ease !important;
+}
+
+.MuiMenuItem-root:hover {
+  background: rgba(102, 126, 234, 0.08) !important;
+  transform: translateX(4px);
+}
+
+.MuiMenuItem-root.Mui-selected {
+  background: rgba(102, 126, 234, 0.15) !important;
+  color: #667eea !important;
+  font-weight: 600 !important;
+}
+
+/* Premium button styling with advanced effects */
+.MuiButton-contained {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%) !important;
+  border-radius: 20px !important;
+  padding: 18px 36px !important;
+  font-weight: 700 !important;
+  font-size: 1.1rem !important;
+  text-transform: none !important;
+  letter-spacing: 0.02em !important;
+  box-shadow: 
+    0 15px 35px rgba(102, 126, 234, 0.4),
+    0 5px 15px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.MuiButton-contained::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.MuiButton-contained::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.MuiButton-contained:hover::before {
+  left: 100%;
+}
+
+.MuiButton-contained:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.MuiButton-contained:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 
+    0 25px 50px rgba(102, 126, 234, 0.5),
+    0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.MuiButton-contained:active {
+  transform: translateY(-2px) scale(0.98);
+  transition: all 0.1s ease;
+}
+
+/* Enhanced outlined button */
+.MuiButton-outlined {
+  border: 2px solid transparent !important;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(135deg, #667eea, #764ba2, #f093fb) border-box !important;
+  color: #667eea !important;
+  border-radius: 16px !important;
+  padding: 12px 28px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.MuiButton-outlined:hover {
+  background: linear-gradient(rgba(102, 126, 234, 0.05), rgba(102, 126, 234, 0.05)) padding-box,
+              linear-gradient(135deg, #667eea, #764ba2, #f093fb) border-box !important;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+}
+
+/* Enhanced results section */
+.generated-reply-section {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-radius: 24px !important;
+  padding: 2.5rem !important;
+  margin-top: 3rem !important;
+  border: 2px solid rgba(102, 126, 234, 0.1) !important;
+  backdrop-filter: blur(20px) !important;
+  animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Enhanced alerts and notifications */
+.MuiAlert-root {
+  border-radius: 16px !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  animation: slideInAlert 0.4s ease-out forwards;
+}
+
+@keyframes slideInAlert {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.MuiAlert-standardError {
+  background: rgba(244, 67, 54, 0.1) !important;
+  color: #d32f2f !important;
+  border-left: 4px solid #d32f2f !important;
+}
+
+.MuiAlert-standardSuccess {
+  background: rgba(76, 175, 80, 0.1) !important;
+  color: #388e3c !important;
+  border-left: 4px solid #388e3c !important;
+}
+
+.MuiAlert-standardInfo {
+  background: rgba(33, 150, 243, 0.1) !important;
+  color: #1976d2 !important;
+  border-left: 4px solid #1976d2 !important;
+}
+
+/* Enhanced chip styling */
+.MuiChip-root {
+  background: rgba(102, 126, 234, 0.08) !important;
+  color: #667eea !important;
+  border: 1px solid rgba(102, 126, 234, 0.2) !important;
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+.MuiChip-root:hover {
+  background: rgba(102, 126, 234, 0.15) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+/* Enhanced loading spinner */
+.MuiCircularProgress-root {
+  color: rgba(255, 255, 255, 0.95) !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Enhanced labels */
+.MuiInputLabel-root {
+  color: rgba(102, 126, 234, 0.8) !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+  color: #667eea !important;
+  transform: scale(0.85) translateY(-24px) !important;
+}
+
+/* Enhanced paper component */
+.MuiPaper-root {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Enhanced divider */
+.MuiDivider-root {
+  background: linear-gradient(
+    90deg, 
+    transparent, 
+    rgba(102, 126, 234, 0.3), 
+    transparent
+  ) !important;
+  height: 2px !important;
+  border: none !important;
+  margin: 2rem 0 !important;
+}
+
+/* Responsive enhancements */
+@media (max-width: 768px) {
+  .MuiContainer-root {
+    margin: 1rem !important;
+    padding: 2.5rem 2rem !important;
+    border-radius: 20px !important;
+  }
+
+  .MuiTypography-h3 {
+    font-size: 2.5rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  .MuiTypography-h3::after {
+    right: -25px;
+    font-size: 0.6em;
+  }
+
+  .MuiButton-contained {
+    padding: 16px 28px !important;
+    font-size: 1rem !important;
+  }
+
+  .MuiCard-root {
+    border-radius: 18px !important;
+  }
+
+  .generated-reply-section {
+    padding: 2rem 1.5rem !important;
+    margin-top: 2rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .MuiContainer-root {
+    padding: 2rem 1.5rem !important;
+  }
+
+  .MuiTypography-h3 {
+    font-size: 2rem !important;
+  }
+
+  .MuiOutlinedInput-root {
+    border-radius: 14px !important;
+  }
+
+  .MuiButton-contained {
+    padding: 14px 24px !important;
+    border-radius: 16px !important;
+  }
+}
+
+/* Advanced hover effects for interactive elements */
+@media (hover: hover) {
+  .MuiCard-root:hover {
+    transform: translateY(-6px);
+  }
+
+  .MuiTextField-root:hover .MuiOutlinedInput-root {
+    transform: translateY(-2px);
+  }
+
+  .MuiFormControl-root:hover .MuiSelect-select {
+    transform: translateY(-1px);
+  }
+}
+
+/* Smooth transitions for all elements */
+* {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced focus states for better accessibility */
+.MuiButton-root:focus-visible {
+  outline: 3px solid rgba(102, 126, 234, 0.5) !important;
+  outline-offset: 2px !important;
+}
+
+.MuiOutlinedInput-root.Mui-focused {
+  outline: 2px solid rgba(102, 126, 234, 0.3) !important;
+  outline-offset: 2px !important;
+}
